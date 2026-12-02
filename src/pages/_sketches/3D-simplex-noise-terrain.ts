@@ -11,7 +11,7 @@ const rt = new ReTina({
     }
     return vec4f(color, 1);
   `,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     fn getLightPos() -> vec3f {
       return vec3f(0, 2, U.camPosZ - 10);
     }

@@ -23,7 +23,7 @@ const rt = new ReTina({
     color = round(color * 24f) / 24f;
     return vec4f(color, 1.0);
   `,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     const lightColor = vec3f(1.0, 0.8, 0.6);
     const lightPower1 = 3e5;
     const lightPower2 = 6e4;

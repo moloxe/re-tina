@@ -4,7 +4,7 @@ import parseCommonShader from './parse-common-shader'
 type Props = {
   main?: string
   rtUniformKeys: string[]
-  functions?: string
+  globals?: string
   materialFuncs: RTMaterialFuncs[]
   nTextures: number
   nBuffers?: number
@@ -18,7 +18,7 @@ type Props = {
 
 function parseFragmentShader({
   main,
-  functions,
+  globals,
   rtUniformKeys,
   materialFuncs,
   nTextures,
@@ -31,7 +31,7 @@ function parseFragmentShader({
   raymarchOptions,
 }: Props) {
   const commonWGSL = parseCommonShader({
-    functions,
+    globals,
     materialFuncs,
     nTextures,
     nBuffers,

@@ -10,7 +10,7 @@ export type RTComputeSceneProps = {
   rtUniform: RTUniform
   rtTexture: RTTexture
   materialFuncs: RTMaterialFuncs[]
-  functions?: string
+  globals?: string
   usePrevFrameTex?: boolean
   workgroupSize?: number
   rtBuffer?: RTBuffer
@@ -44,7 +44,7 @@ class RTComputeScene {
     rtUniform,
     rtTexture,
     materialFuncs,
-    functions,
+    globals,
     usePrevFrameTex,
     workgroupSize = 8,
     rtBuffer,
@@ -189,7 +189,7 @@ class RTComputeScene {
       nTextures,
       nBuffers: rtBuffer ? rtBuffer.length() : 0,
       usePrevFrameTex,
-      functions,
+      globals,
       workgroupSize,
       bufferGroupIndex: 1,
       distMapGroupIndex: this.distMapGroupIndex,

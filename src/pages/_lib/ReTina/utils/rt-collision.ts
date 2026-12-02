@@ -8,7 +8,7 @@ import type RTBuffer from './rt-buffer'
 export type RTCollisionProps = {
   device: GPUDevice
   rtUniformKeys: string[]
-  functions?: string
+  globals?: string
   materialFuncs: RTMaterialFuncs[]
   nTextures: number
   usePrevFrameTex?: boolean
@@ -33,7 +33,7 @@ class RTCollision {
 
   constructor({
     device,
-    functions,
+    globals,
     rtUniformKeys,
     materialFuncs,
     nTextures,
@@ -121,7 +121,7 @@ class RTCollision {
     })
 
     const collisionShader = parseCollisionShader({
-      functions,
+      globals,
       rtUniformKeys,
       materialFuncs,
       nTextures,

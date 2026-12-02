@@ -16,7 +16,7 @@ type RTComputeOptions = {
   | {
       /** User provides only the body of fn main. Bindings & constants are auto-generated. */
       main: string
-      functions?: string
+      globals?: string
       workgroupSize?: number
       code?: never
     }
@@ -24,7 +24,7 @@ type RTComputeOptions = {
       /** Raw WGSL fallback — used as-is, no auto-generation. */
       code: string
       main?: never
-      functions?: never
+      globals?: never
       workgroupSize?: never
     }
 )
@@ -119,7 +119,7 @@ class RTCompute {
           readOnly: b.readOnly ?? false,
         })),
         main: options.main,
-        functions: options.functions,
+        globals: options.globals,
         workgroupSize: options.workgroupSize ?? 64,
       })
     } else {

@@ -6,7 +6,7 @@ const rt = new ReTina({
   fps: 60,
   showFps: true,
   height: 480,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     fn rotate2D(a : f32) -> mat2x2<f32> {
         return mat2x2<f32>(cos(a), sin(a), -sin(a), cos(a));
     }`,

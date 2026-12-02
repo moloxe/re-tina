@@ -4,7 +4,7 @@ import type { RTMaterialFuncs, RTRaymarchOptions } from '../types'
 
 type Props = {
   rtUniformKeys: string[]
-  functions?: string
+  globals?: string
   materialFuncs: RTMaterialFuncs[]
   nTextures: number
   nBuffers?: number
@@ -15,7 +15,7 @@ type Props = {
 }
 
 function parseCommonShader({
-  functions,
+  globals,
   rtUniformKeys,
   materialFuncs,
   nTextures,
@@ -75,8 +75,8 @@ function parseCommonShader({
     fragWGSL = fragWGSL.replace('// #GROUP-2-BINDING-X', prevFrameFrag)
   }
 
-  if (functions) {
-    fragWGSL = fragWGSL.replace('// #FUNCTIONS', functions)
+  if (globals) {
+    fragWGSL = fragWGSL.replace('// #GLOBALS', globals)
   }
 
   if (materialFuncs.length > 0) {

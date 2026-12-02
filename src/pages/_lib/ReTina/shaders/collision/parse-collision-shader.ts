@@ -2,7 +2,7 @@ import type { RTMaterialFuncs } from '../../types'
 import parseCommonShader from '../parse-common-shader'
 
 type Props = {
-  functions?: string
+  globals?: string
   rtUniformKeys: string[]
   materialFuncs: RTMaterialFuncs[]
   nTextures: number
@@ -14,7 +14,7 @@ type Props = {
 
 // TODO: Using opIntersection would be more "accurate".
 function parseCollisionShader({
-  functions,
+  globals,
   rtUniformKeys,
   materialFuncs,
   nTextures,
@@ -24,7 +24,7 @@ function parseCollisionShader({
   dynamicGroupIndex,
 }: Props) {
   const commonWGSL = parseCommonShader({
-    functions,
+    globals,
     materialFuncs,
     nTextures,
     nBuffers,

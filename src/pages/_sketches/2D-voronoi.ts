@@ -3,7 +3,7 @@ import ReTina from '@ReTina'
 const rt = new ReTina({
   showFps: true,
   height: window.innerHeight * window.devicePixelRatio,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     const nPoints = 8;
     const power = 2f;
     fn pdist(d: vec2f) -> f32 {

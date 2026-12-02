@@ -27,7 +27,7 @@ import thirdPersonControls, {
 type Props = {
   height?: number
   main?: string
-  functions?: string
+  globals?: string
   texs?: RTTex[]
   buffers?: RTBufferType[]
   usePrevFrameTex?: boolean
@@ -42,7 +42,7 @@ type Props = {
 class ReTina {
   canvas: HTMLCanvasElement
   private main?: string
-  private functions?: string
+  private globals?: string
   private render?: (props: RenderProps) => void
   private initalCustomUniforms: { [key: string]: number } = {}
   private setUniform?: (name: string, value: number) => void
@@ -75,7 +75,7 @@ class ReTina {
 
   constructor({
     main,
-    functions,
+    globals,
     texs,
     buffers,
     usePrevFrameTex,
@@ -89,7 +89,7 @@ class ReTina {
   }: Props = {}) {
     this.canvas = dumbFsCanvas(height, transparent, imageRendering)
     this.main = main
-    this.functions = functions
+    this.globals = globals
     this.texs = texs ?? []
     this.buffers = buffers ?? []
     this.useInterlacing = useInterlacing
@@ -236,7 +236,7 @@ class ReTina {
         rtTexture,
         rtBuffer,
         materialFuncs: this.materialFuncs,
-        functions: this.functions,
+        globals: this.globals,
         usePrevFrameTex: this.usePrevFrameTex,
         coneTile,
         raymarchOptions: this.raymarch,
@@ -267,7 +267,7 @@ class ReTina {
       canvas: this.canvas,
       main: this.main,
       materialFuncs: this.materialFuncs,
-      functions: this.functions,
+      globals: this.globals,
       rtUniform,
       rtTexture,
       rtBuffer,
@@ -298,7 +298,7 @@ class ReTina {
       this.rtCollision = new RTCollision({
         device,
         rtUniformKeys: rtUniform.getKeysSortedByOffset(),
-        functions: this.functions,
+        globals: this.globals,
         materialFuncs: this.materialFuncs,
         nTextures: this.texs.length,
         usePrevFrameTex: this.usePrevFrameTex,

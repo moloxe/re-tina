@@ -298,5 +298,5 @@ fn snoise3d(v: vec3<f32>) -> f32 {
     return 105.0 * dot(m * m, vec4<f32>(dot(p0_norm, x0), dot(p1_norm, x1), dot(p2_norm, x2), dot(p3_norm, x3)));
 }
 
-// #FUNCTIONS
+// #GLOBALS
 // #RAY_MARCH_FUNCTIONS

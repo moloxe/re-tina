@@ -7,7 +7,7 @@ type Props = {
   nTextures: number
   nBuffers?: number
   usePrevFrameTex?: boolean
-  functions?: string
+  globals?: string
   workgroupSize: number
   bufferGroupIndex?: number
   distMapGroupIndex: number
@@ -21,7 +21,7 @@ function parseComputeSceneShader({
   nTextures,
   nBuffers,
   usePrevFrameTex,
-  functions,
+  globals,
   workgroupSize,
   bufferGroupIndex,
   distMapGroupIndex,
@@ -29,7 +29,7 @@ function parseComputeSceneShader({
   raymarchOptions,
 }: Props) {
   let commonWGSL = parseCommonShader({
-    functions,
+    globals,
     materialFuncs,
     nTextures,
     nBuffers,

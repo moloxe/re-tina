@@ -7,16 +7,11 @@ type RTComputeBufferMeta = {
 type Props = {
   buffers: RTComputeBufferMeta[]
   main: string
-  functions?: string
+  globals?: string
   workgroupSize: number
 }
 
-function parseComputeShader({
-  buffers,
-  main,
-  functions,
-  workgroupSize,
-}: Props) {
+function parseComputeShader({ buffers, main, globals, workgroupSize }: Props) {
   // 1. Constants (subset of common.wgsl, standalone — no uniforms/textures)
   const constants = /* wgsl */ `
     const PI     = f32(3.1415926535897932384626433832795);
@@ -33,8 +28,8 @@ function parseComputeShader({
     })
     .join('\n')
 
-  // 3. Custom functions
-  const fnBlock = functions ?? ''
+  // 3. Custom globals (constants, structs, helper functions)
+  const globalsBlock = globals ?? ''
 
   // 4. Entry point wrapping user's main body
   const entryPoint = /* wgsl */ `
@@ -44,7 +39,7 @@ ${main}
 }
 `
 
-  return [constants, bindings, fnBlock, entryPoint].join('\n')
+  return [constants, bindings, globalsBlock, entryPoint].join('\n')
 }
 
 export default parseComputeShader

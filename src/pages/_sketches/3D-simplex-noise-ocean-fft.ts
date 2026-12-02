@@ -39,7 +39,7 @@ const rt = new ReTina({
     color = max(color, vec3f(0, 0.05, 0.15));
     return vec4f(color, 1.0);
   `,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     const lakeColor = vec3f(0.0, 1f, 0.7) * 0.4;
     const lightColor = vec3f(1.0, 0.9, 0.9);
     const lightPos = vec3f(0, 200.0, -400.0);

@@ -1,7 +1,7 @@
 import ReTina from '@ReTina'
 
 const rt = new ReTina({
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     const scale: vec2f = vec2f(3.0, 3.0);
 
     fn getTarget(ori: vec2f) -> vec2f {

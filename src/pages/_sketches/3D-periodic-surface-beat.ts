@@ -1,7 +1,7 @@
 import ReTina from '@ReTina'
 
 const rt = new ReTina({
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     const PER_MIN = 0.5;
     fn getFreq() -> f32 {
       return (PER_MIN / 60.) * U.beat;

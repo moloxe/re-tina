@@ -20,7 +20,7 @@ const rt = new ReTina({
     }
     return vec4f(color, 1);
   `,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     const lightColor = vec3f(1.0, 0.9, 0.8);
     const lightPower = 40.0;
     fn getLightPos() -> vec3f {

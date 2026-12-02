@@ -4,7 +4,7 @@ const rt = new ReTina({
   showFps: true,
   height: 512,
   useInterlacing: true,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     fn sdD1(pos: vec3f, t: f32) -> f32 {
       return (pos.y - (
         snoise3d(vec3f(pos.xz * 0.1, t * 2f)) +

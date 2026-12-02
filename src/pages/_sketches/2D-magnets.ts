@@ -4,7 +4,7 @@ import ReTina from '@ReTina'
 
 const rt = new ReTina({
   height: window.innerHeight * window.devicePixelRatio,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     const scale: f32 = 80f;
     fn zone(xy: vec2f) -> f32 {
         let z = pow(sin(xy.y * scale) * 0.5 + 0.5, 10f);

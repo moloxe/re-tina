@@ -2,7 +2,7 @@ import ReTina from '@ReTina'
 
 const rt = new ReTina({
   height: window.innerHeight * window.devicePixelRatio,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     fn toPolar2D(v: vec2f) -> vec2f {
       return vec2f(length(v), atan2(v.y, v.x));
     }

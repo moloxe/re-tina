@@ -7,7 +7,7 @@ const rt = new ReTina({
   height: 128,
   texs: [{ width: img.width, height: img.height }],
   usePrevFrameTex: true,
-  functions: /* wgsl */ `
+  globals: /* wgsl */ `
     fn isPixAlive(pos: vec2f) -> vec3f {
       return step(vec3f(0.5), getPrevFrameTexSample(pos).rgb);
     }

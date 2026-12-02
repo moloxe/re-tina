@@ -19,7 +19,7 @@ type Props = {
   context: GPUCanvasContext
   canvas: HTMLCanvasElement
   main?: string
-  functions?: string
+  globals?: string
   materialFuncs: RTMaterialFuncs[]
   rtUniform: RTUniform
   rtTexture: RTTexture
@@ -44,7 +44,7 @@ async function getRender({
   canvas,
   main,
   materialFuncs,
-  functions,
+  globals,
   rtUniform,
   rtTexture,
   rtBuffer,
@@ -62,7 +62,7 @@ async function getRender({
 }: Props) {
   const fragWGSL = parseFragmentShader({
     main,
-    functions,
+    globals,
     materialFuncs,
     rtUniformKeys: rtUniform.getKeysSortedByOffset(),
     nTextures: rtTexture.length(),
